@@ -17,6 +17,7 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 | [JSON Formatter & Workbench](https://stackpractices.com/tools/json-formatter/) | Format, validate, inspect and transform JSON locally | `tools/json-toolkit.js` |
 | [JWT Decoder & Debugger](https://stackpractices.com/tools/jwt-decoder/) | Decode and debug JWTs with claims, expiration and signature context | `tools/jwt-decoder.js` |
 | [Unix Timestamp Converter](https://stackpractices.com/tools/unix-timestamp-converter/) | Convert Unix timestamps and dates in both directions | `tools/unix-timestamp-converter.js` |
+| [UUID Generator & Decoder](https://stackpractices.com/tools/uuid-generator/) | Generate UUID v4/v7 in bulk, convert output formats and decode embedded timestamps | `tools/uuid-generator.js` |
 | [Chmod Calculator](https://stackpractices.com/tools/chmod-calculator/) | Translate permissions between octal, symbolic and visual modes | `tools/chmod-calculator.js` |
 | [CIDR & Subnet Calculator](https://stackpractices.com/tools/cidr-subnet-calculator/) | Calculate network ranges, broadcast addresses, hosts and subnet masks | `tools/cidr-subnet-calculator.js` |
 | [cURL Command Studio](https://stackpractices.com/tools/curl-command-studio/) | Parse, edit and convert curl commands to fetch or Python requests | `tools/curl-command-studio.js` |
