@@ -8,7 +8,7 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 
 | Live tool | What it does | Source |
 | --- | --- | --- |
-| [A/B Test Significance Calculator](https://stackpractices.com/tools/ab-test-calculator/) | Compare conversion rates with a two-proportion z-test, size experiments and estimate duration | `tools/ab-test-calculator.js` |
+| [A/B Test Significance Calculator](https://stackpractices.com/tools/ab-test-calculator/) | Two-proportion z-test with confidence intervals, sample size, detectable-effect inversion, duration with running-test pacing, SRM check, Holm-corrected multi-variant analysis, Bayesian decision layer, non-inferiority testing and an experiment validity audit with peeking-inflation estimation | `tools/ab-test-calculator.js` |
 | [Cron Expression Generator](https://stackpractices.com/tools/cron-expression-generator/) | Build cron schedules, explain them in plain language and preview execution times | `tools/cron-builder.js` |
 | [Error Budget Calculator](https://stackpractices.com/tools/error-budget-calculator/) | Convert SLOs into allowed downtime, failed requests and burn rate | `tools/error-budget.js` |
 | [Penetration Test Plan Generator](https://stackpractices.com/tools/pentest-plan-generator/) | Generate professional penetration test plans in Markdown | `tools/pentest-plan.js` |
