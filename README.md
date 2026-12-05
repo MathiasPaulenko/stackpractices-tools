@@ -24,6 +24,7 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 | [cURL Command Studio](https://stackpractices.com/tools/curl-command-studio/) | Parse, edit and convert curl commands to fetch or Python requests | `tools/curl-command-studio.js` |
 | [Diff Checker](https://stackpractices.com/tools/diff-checker/) | Compare text with line, word and character diffs and export patches | `tools/diff-checker.js` |
 | [Hash Generator & File Integrity Checker](https://stackpractices.com/tools/hash-generator/) | Generate hashes, verify file integrity and sign HMAC webhooks | `tools/hash-toolkit.js` |
+| [Visitor vs Pattern Matching Decision Tool](https://stackpractices.com/tools/visitor-pattern-decision-tool/) | Decide between classic Visitor, discriminated unions, visitor-like objects and polymorphic methods, and model accumulated maintenance cost with the E×V trade | `tools/visitor-pattern-decision-tool.js` |
 
 All tools are available in English and Spanish on the site.
 
