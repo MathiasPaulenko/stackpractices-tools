@@ -938,8 +938,114 @@ var core = {
   errors: { PathContractError, DepthLimitError, CircularReferenceError, PathConflictError },
 };
 
+
+function cliUsage() {
+  return [
+    'Usage:',
+    '  node tools/flatten-json-playground.js flatten [input.json|-] [-o output.json]',
+    '  node tools/flatten-json-playground.js unflatten [flat.json|-] [-o output.json]',
+    '  node tools/flatten-json-playground.js --corpus',
+    '',
+    'When the input path is omitted or "-", JSON is read from stdin.',
+  ].join('\n');
+}
+
+function parseCliCommandArgs(args) {
+  const positional = [];
+  let output = null;
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    if (arg === '-o' || arg === '--output') {
+      if (index + 1 >= args.length) throw new Error(`${arg} requires a file path`);
+      output = args[index + 1];
+      index += 1;
+      continue;
+    }
+    if (arg.startsWith('-') && arg !== '-') throw new Error(`unknown option: ${arg}`);
+    positional.push(arg);
+  }
+  if (positional.length > 1) throw new Error(`expected at most one input path, got ${positional.length}`);
+  return { input: positional[0], output };
+}
+
+function padCliCell(value, width) {
+  return String(value).padEnd(width, ' ');
+}
+
+function corpusConsoleReport(report) {
+  const rows = report.cases.map((result) => [
+    result.id,
+    result.operation,
+    result.expected,
+    result.outcome,
+    result.match ? 'PASS' : 'FAIL',
+  ]);
+  const header = ['CASE', 'OPERATION', 'EXPECTED', 'ACTUAL', 'MATCH'];
+  const widths = header.map((heading, column) => Math.max(
+    heading.length,
+    ...rows.map((row) => String(row[column]).length),
+  ));
+  const renderRow = (row) => row.map((value, column) => padCliCell(value, widths[column])).join('  ').trimEnd();
+  const lines = [
+    `typed-bracket-path-v1 conformance corpus v${report.version}`,
+    renderRow(header),
+    renderRow(widths.map((width) => '-'.repeat(width))),
+    ...rows.map(renderRow),
+    `${report.matches}/${report.total} cases match`,
+  ];
+  const failures = report.cases.filter((result) => !result.match);
+  for (const failure of failures) {
+    if (failure.detail) lines.push(`${failure.id}: ${failure.detail}`);
+  }
+  return lines.join('\n');
+}
+
+function runCli(argv) {
+  try {
+    const command = argv[0];
+    if (!command || command === '--help' || command === '-h') {
+      console.log(cliUsage());
+      return command ? 0 : 1;
+    }
+
+    if (command === '--corpus') {
+      const report = runCorpus();
+      console.log(corpusConsoleReport(report));
+      return report.allMatch ? 0 : 1;
+    }
+
+    if (command !== 'flatten' && command !== 'unflatten') {
+      throw new Error(`unknown command: ${command}\n${cliUsage()}`);
+    }
+
+    const fs = require('node:fs');
+    const options = parseCliCommandArgs(argv.slice(1));
+    const inputText = !options.input || options.input === '-'
+      ? fs.readFileSync(0, 'utf8')
+      : fs.readFileSync(options.input, 'utf8');
+    const input = JSON.parse(inputText);
+    const result = command === 'flatten' ? flatten(input) : unflatten(input);
+    const output = JSON.stringify(result, null, 2) + '\n';
+    if (options.output) {
+      fs.writeFileSync(options.output, output, 'utf8');
+    } else {
+      process.stdout.write(output);
+    }
+    return 0;
+  } catch (error) {
+    const type = error && error.constructor && error.constructor.name ? error.constructor.name : 'Error';
+    console.error(`${type}: ${String(error && error.message ? error.message : error)}`);
+    return 1;
+  }
+}
+
 if (typeof globalThis !== 'undefined') globalThis.StackPracticesFlattenJsonPlayground = core;
-if (typeof document === 'undefined') return;
+if (typeof module !== 'undefined' && module.exports) module.exports = core;
+
+var isNodeCli = typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module;
+if (isNodeCli) {
+  process.exitCode = runCli(process.argv.slice(2));
+} else if (typeof document !== 'undefined') {
 
 var root = document.getElementById('fjp-root');
 if (!root) return;
@@ -1154,5 +1260,6 @@ if (corpusButton) {
 }
 
 analyzeAndRender();
+}
 
 })();

@@ -43,6 +43,18 @@ Each file is a self-contained IIFE that wires a small form to a live preview or 
 
 The scripts expect their host markup to exist (the ids and `data-*` attributes each file queries). To reuse a tool in your own page, copy the script and replicate the DOM contract it expects — reading the top of each file tells you exactly which elements it looks for. If you want to see the production markup, view source on the live tool page.
 
+### Flatten/Unflatten JSON Playground CLI
+
+`tools/flatten-json-playground.js` keeps the browser contract, but it also exports its pure API through CommonJS and can run as a dependency-free Node CLI:
+
+```bash
+node tools/flatten-json-playground.js flatten input.json -o flat.json
+node tools/flatten-json-playground.js unflatten flat.json -o restored.json
+node tools/flatten-json-playground.js --corpus
+```
+
+Use `-` or omit the input path to read JSON from stdin; omit `-o` to write JSON to stdout. The 22-case conformance corpus is embedded in the file so the CLI stays self-contained and does not need a runtime network fetch.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Use it, adapt it, ship it.
