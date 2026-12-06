@@ -25,6 +25,7 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 | [Diff Checker](https://stackpractices.com/tools/diff-checker/) | Compare text with line, word and character diffs and export patches | `tools/diff-checker.js` |
 | [Hash Generator & File Integrity Checker](https://stackpractices.com/tools/hash-generator/) | Generate hashes, verify file integrity and sign HMAC webhooks | `tools/hash-toolkit.js` |
 | [Visitor vs Pattern Matching Decision Tool](https://stackpractices.com/tools/visitor-pattern-decision-tool/) | Decide between classic Visitor, discriminated unions, visitor-like objects and polymorphic methods, and model accumulated maintenance cost with the E×V trade | `tools/visitor-pattern-decision-tool.js` |
+| [Flatten/Unflatten JSON Playground](https://stackpractices.com/tools/flatten-json-playground/) | Flatten JSON with typed bracket paths, verify lossless round-trips and run a 22-case conformance corpus locally | `tools/flatten-json-playground.js` |
 
 All tools are available in English and Spanish on the site.
 
