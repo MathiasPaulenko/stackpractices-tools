@@ -26,6 +26,7 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 | [Hash Generator & File Integrity Checker](https://stackpractices.com/tools/hash-generator/) | Generate hashes, verify file integrity and sign HMAC webhooks | `tools/hash-toolkit.js` |
 | [Visitor vs Pattern Matching Decision Tool](https://stackpractices.com/tools/visitor-pattern-decision-tool/) | Decide between classic Visitor, discriminated unions, visitor-like objects and polymorphic methods, and model accumulated maintenance cost with the E×V trade | `tools/visitor-pattern-decision-tool.js` |
 | [Flatten/Unflatten JSON Playground](https://stackpractices.com/tools/flatten-json-playground/) | Flatten JSON with typed bracket paths, verify lossless round-trips and run a 22-case conformance corpus locally | `tools/flatten-json-playground.js` |
+| [OpenAPI Breaking Change Diff](https://stackpractices.com/tools/openapi-breaking-change-diff/) | Compare two OpenAPI specs and classify every change as breaking, review, non-breaking or informational, with a markdown report ready for PRs | `tools/openapi-breaking-change-diff.js` |
 
 All tools are available in English and Spanish on the site.
 
@@ -54,6 +55,16 @@ node tools/flatten-json-playground.js --corpus
 ```
 
 Use `-` or omit the input path to read JSON from stdin; omit `-o` to write JSON to stdout. The 22-case conformance corpus is embedded in the file so the CLI stays self-contained and does not need a runtime network fetch.
+
+### OpenAPI Breaking Change Diff CLI
+
+`tools/openapi-breaking-change-diff.js` is a standalone Node CLI rather than the browser script itself: it ports the comparison engine of the web tool verbatim, so the classification rules are identical, and ships a dependency-free YAML subset parser (the website uses js-yaml). It covers typical OpenAPI YAML — block maps and sequences, flow collections, block scalars — and rejects anchors, aliases, tags and multi-document streams with an explicit error instead of misparsing them.
+
+```bash
+node tools/openapi-breaking-change-diff.js old-spec.yaml new-spec.yaml > report.md
+```
+
+Both specs may be JSON or YAML, auto-detected per file. The markdown report goes to stdout, ready to paste into a pull request. Exit code is 1 when breaking changes are detected (or input is invalid) and 0 otherwise, so it can gate a CI pipeline.
 
 ## License
 
