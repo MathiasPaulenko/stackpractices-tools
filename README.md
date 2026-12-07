@@ -30,6 +30,29 @@ Every tool is 100% client-side: plain vanilla JavaScript, no build step, no depe
 
 All tools are available in English and Spanish on the site.
 
+## Install as CLI
+
+Two of the tools ship as dependency-free Node CLIs, published as the [`stackpractices-tools`](https://www.npmjs.com/package/stackpractices-tools) npm package:
+
+```bash
+npm install -g stackpractices-tools
+```
+
+That gives you two commands:
+
+```bash
+# Classify breaking changes between two OpenAPI specs, markdown report to stdout.
+# Exit code 1 when breaking changes are found — drop it into CI to gate API PRs.
+openapi-breaking-change-diff old-spec.yaml new-spec.yaml > report.md
+
+# Flatten and unflatten JSON with typed bracket paths, or run the 22-case conformance corpus.
+flatten-json flatten input.json -o flat.json
+flatten-json unflatten flat.json -o restored.json
+flatten-json --corpus
+```
+
+`flatten-json` also reads JSON from stdin when the input path is omitted and writes to stdout when `-o` is omitted, so it composes with pipes. Zero dependencies — the install is two files.
+
 ## How they work
 
 Each file is a self-contained IIFE that wires a small form to a live preview or result panel:

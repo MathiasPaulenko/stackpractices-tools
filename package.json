@@ -1,0 +1,44 @@
+{
+  "name": "stackpractices-tools",
+  "version": "1.0.0",
+  "description": "Dependency-free CLI tools for developers: OpenAPI breaking change diff and flatten/unflatten JSON. Zero dependencies, works offline, CI-friendly exit codes.",
+  "bin": {
+    "openapi-breaking-change-diff": "bin/openapi-breaking-change-diff.js",
+    "flatten-json": "bin/flatten-json.js"
+  },
+  "files": [
+    "bin/",
+    "tools/openapi-breaking-change-diff.js",
+    "tools/flatten-json-playground.js"
+  ],
+  "scripts": {
+    "test": "node tools/openapi-breaking-change-diff.js --help && node tools/flatten-json-playground.js --corpus"
+  },
+  "keywords": [
+    "openapi",
+    "openapi-diff",
+    "breaking-changes",
+    "api-versioning",
+    "swagger",
+    "api",
+    "ci",
+    "flatten-json",
+    "unflatten",
+    "json",
+    "json-flatten",
+    "cli",
+    "developer-tools",
+    "devops",
+    "zero-dependencies"
+  ],
+  "homepage": "https://stackpractices.com/tools/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MathiasPaulenko/stackpractices-tools.git"
+  },
+  "bugs": "https://github.com/MathiasPaulenko/stackpractices-tools/issues",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}

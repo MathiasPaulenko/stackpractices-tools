@@ -922,6 +922,7 @@ const EXAMPLE_INPUT = {
 var core = {
   flatten,
   unflatten,
+  runCli,
   parsePath,
   renderPath,
   deepEqual,

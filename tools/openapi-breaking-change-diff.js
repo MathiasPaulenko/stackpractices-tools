@@ -1056,6 +1056,7 @@ const api = {
   renderMarkdownReport,
   parseSpecText,
   parseYamlSubset,
+  runCli,
   labels: CLI_LABELS,
 };
 
